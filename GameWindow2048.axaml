@@ -10,20 +10,6 @@
                    Margin="10" 
                    FontSize="20"/>
 
-        <TextBlock x:Name="NextNumberTextBlock" 
-           Grid.Row="0" 
-           HorizontalAlignment="Right" 
-           Margin="10" 
-           FontSize="20" 
-           Text="Next number will be:"/>
-
-        <Button x:Name="UndoButton" 
-            Grid.Row="0" 
-            HorizontalAlignment="Left" 
-            Margin="10" 
-            Content="Undo Move" 
-            Click="UndoMove"/>
-
         <ItemsControl x:Name="GameBoard" 
                       Grid.Row="1" 
                       ItemsSource="{Binding GameTiles}"

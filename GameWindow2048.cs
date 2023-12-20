@@ -1,9 +1,7 @@
-using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
-using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using System.Collections.ObjectModel;
 
@@ -13,12 +11,8 @@ namespace Game2048
     {
         private GameField2048 _gameField;
         private int _score;
-        private TextBlock? _nextNumberTextBlock;
         private TextBlock? _scoreTextBlock;
         public ObservableCollection<GameTile2048> GameTiles { get; set; }
-        private (int[,] field, int score) _previousState;
-
-
 
         public GameWindow2048()
         {
@@ -34,12 +28,11 @@ namespace Game2048
             AvaloniaXamlLoader.Load(this);
             this.KeyDown += OnKeyDown;
             _scoreTextBlock = this.FindControl<TextBlock>("ScoreTextBlock");
-            _nextNumberTextBlock = this.FindControl<TextBlock>("NextNumberTextBlock");
         }
 
-        public void StartGame()
+        private void StartGame()
         {
-        _score = 0;
+            _score = 0;
             _gameField.ClearField();
             GameTiles.Clear();
 
@@ -51,63 +44,37 @@ namespace Game2048
                 }
             }
 
-            _gameField.GenerateNextNumber(); // Генерация первого "следующего" числа
-            _gameField.AddNewNumber(); // Добавление первого числа на поле
+            _gameField.AddNewNumber();
             UpdateUI();
         }
 
-        private void SaveState()
+        private void OnKeyDown(object? sender, KeyEventArgs e)
         {
-            _previousState.field = (int[,])_gameField.Field.Clone();
-            _previousState.score = _score;
-        }
-
-        private void UndoMove(object sender, RoutedEventArgs e)
-        {
-            if (_gameField.Field != null)
+            switch (e.Key)
             {
-                Array.Copy(_previousState.field, _gameField.Field, _gameField.Field.Length);
-                _score = _previousState.score;
+                case Key.Left:
+                    Movable2048.MoveLeft(_gameField, ref _score);
+                    break;
+                case Key.Right:
+                    Movable2048.MoveRight(_gameField, ref _score);
+                    break;
+                case Key.Up:
+                    Movable2048.MoveUp(_gameField, ref _score);
+                    break;
+                case Key.Down:
+                    Movable2048.MoveDown(_gameField, ref _score);
+                    break;
+            }
+
+            if (_gameField.CanMove())
+            {
                 UpdateUI();
             }
+            else
+            {
+                CheckGameOver();
+            }
         }
-private void OnKeyDown(object? sender, KeyEventArgs e)
-{
-    bool moved = false;
-
-    // Сохраняем текущее состояние перед выполнением хода
-    SaveState();
-
-    switch (e.Key)
-    {
-        case Key.Left:
-            Movable2048.MoveLeft(_gameField, ref _score);
-            moved = true;
-            break;
-        case Key.Right:
-            Movable2048.MoveRight(_gameField, ref _score);
-            moved = true;
-            break;
-        case Key.Up:
-            Movable2048.MoveUp(_gameField, ref _score);
-            moved = true;
-            break;
-        case Key.Down:
-            Movable2048.MoveDown(_gameField, ref _score);
-            moved = true;
-            break;
-    }
-
-    if (moved)
-    {
-        UpdateUI();
-    }
-    else
-    {
-        CheckGameOver();
-    }
-}
-
 
         private void UpdateUI()
         {
@@ -121,10 +88,6 @@ private void OnKeyDown(object? sender, KeyEventArgs e)
             if (_scoreTextBlock != null)
             {
                 _scoreTextBlock.Text = $"Score: {_score}";
-            }
-            if (_nextNumberTextBlock != null)
-            {
-                _nextNumberTextBlock.Text = $"Next number will be: {_gameField.NextNumber}";
             }
         }
 

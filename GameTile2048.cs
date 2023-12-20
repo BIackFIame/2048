@@ -2,9 +2,10 @@ using System.ComponentModel;
 
 namespace Game2048
 {
-    public class GameTile2048
+    public class GameTile2048 : INotifyPropertyChanged
     {
         private int _value;
+
         public int Value
         {
             get => _value;
@@ -56,3 +57,4 @@ namespace Game2048
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }
+
