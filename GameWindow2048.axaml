@@ -1,0 +1,49 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Game2048"
+        x:Class="Game2048.GameWindow2048"
+        Title="2048 Game">
+    <Grid RowDefinitions="Auto, *" ColumnDefinitions="*">
+        <TextBlock x:Name="ScoreTextBlock" 
+                   Grid.Row="0" 
+                   HorizontalAlignment="Center" 
+                   Margin="10" 
+                   FontSize="20"/>
+
+        <TextBlock x:Name="NextNumberTextBlock" 
+           Grid.Row="0" 
+           HorizontalAlignment="Right" 
+           Margin="10" 
+           FontSize="20" 
+           Text="Next number will be:"/>
+
+        <Button x:Name="UndoButton" 
+            Grid.Row="0" 
+            HorizontalAlignment="Left" 
+            Margin="10" 
+            Content="Undo Move" 
+            Click="UndoMove"/>
+
+        <ItemsControl x:Name="GameBoard" 
+                      Grid.Row="1" 
+                      ItemsSource="{Binding GameTiles}"
+                      x:DataType="local:GameWindow2048">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="4" Columns="4"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="local:GameTile2048">
+                    <Border Background="{Binding BackgroundColor}" Margin="5">
+                        <TextBlock Text="{Binding Value}" 
+                                   HorizontalAlignment="Center" 
+                                   VerticalAlignment="Center" 
+                                   FontSize="24"/>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</Window>
+
