@@ -66,14 +66,8 @@ namespace Game2048
                     break;
             }
 
-            if (_gameField.CanMove())
-            {
-                UpdateUI();
-            }
-            else
-            {
-                CheckGameOver();
-            }
+            UpdateUI();
+            CheckGameOver();
         }
 
         private void UpdateUI()
