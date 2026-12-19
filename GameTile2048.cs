@@ -15,10 +15,13 @@ namespace Game2048
                 {
                     _value = value;
                     OnPropertyChanged(nameof(Value));
+                    OnPropertyChanged(nameof(Label));
                     OnPropertyChanged(nameof(BackgroundColor));
                 }
             }
         }
+
+        public string Label => Value == 0 ? string.Empty : Value.ToString();
 
         public string BackgroundColor => Value switch
         {

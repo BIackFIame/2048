@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Game2048"
         x:Class="Game2048.GameWindow2048"
-        Title="2048 Game">
+        Title="2048" Width="440" Height="500" MinWidth="320" MinHeight="360">
     <Grid RowDefinitions="Auto, *" ColumnDefinitions="*">
         <TextBlock x:Name="ScoreTextBlock" 
                    Grid.Row="0" 
@@ -21,8 +21,8 @@
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="local:GameTile2048">
-                    <Border Background="{Binding BackgroundColor}" Margin="5">
-                        <TextBlock Text="{Binding Value}" 
+                    <Border Background="{Binding BackgroundColor}" CornerRadius="8" Margin="4">
+                        <TextBlock Text="{Binding Label}" Foreground="#201f1e" FontWeight="Bold"
                                    HorizontalAlignment="Center" 
                                    VerticalAlignment="Center" 
                                    FontSize="24"/>
